@@ -252,7 +252,7 @@ body.qi-lock{overflow:hidden}
 
 /* ---------- 05 Esenciales ---------- */
 .qi-basics{padding:clamp(96px,16vh,180px) var(--pad);position:relative}
-.qi-basics__head{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--pad);align-items:center;margin-bottom:clamp(56px,10vh,120px)}
+.qi-basics__head{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--pad);align-items:start;margin-bottom:clamp(56px,10vh,120px)}
 .qi-basics__title{display:grid;gap:26px}
 .qi-basics__lead{max-width:420px;font-size:17px;line-height:1.45}
 .qi-polaroids{position:relative;height:clamp(380px,40vw,560px)}
@@ -360,6 +360,9 @@ body.qi-lock{overflow:hidden}
 .qi-camp__f{position:relative;overflow:hidden;margin:0;background:#dcd6ca}
 .qi-camp__f img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:var(--op,50% 50%)}
 .qi-camp__f--video{background:#222}
+.qi-camp__link{display:block;height:100%;cursor:pointer}
+.qi-camp__link img{transition:clip-path .8s var(--ease-out),opacity .5s linear,transform 1.1s var(--ease-out),filter .4s}
+.qi-camp__f.is-in .qi-camp__link:hover img{transform:scale(1.03);filter:brightness(.92)}
 .qi-camp__f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .qi-camp__f--wide img{aspect-ratio:16/9}
 .qi-camp__f figcaption{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(12px,2vw,26px);color:var(--bone);font-weight:700;text-shadow:0 1px 14px rgba(0,0,0,.4)}
@@ -372,6 +375,7 @@ body.qi-lock{overflow:hidden}
 
 /* ---------- 05 La colección completa ---------- */
 .qi-all{padding:clamp(88px,14vh,160px) var(--pad)}
+.qi-basics.qi-all{padding-top:clamp(24px,4vh,48px)}
 .qi-all__head{display:grid;gap:20px;margin-bottom:clamp(36px,6vh,64px)}
 .qi-all__filters{display:flex;gap:8px;flex-wrap:wrap}
 .qi-chip{
