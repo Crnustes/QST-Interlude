@@ -411,7 +411,7 @@ body.qi-lock{overflow:hidden}
 .qi-end__mark svg{display:block;width:100%;height:auto;color:var(--bone);transform:translateY(var(--my,100%));will-change:transform}
 
 /* Split de titulares por palabra */
-[data-qi-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .12em .1em;margin:-.04em -.12em -.1em}
+[data-qi-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.22em .12em .14em;margin:-.22em -.12em -.14em}
 [data-qi-split] .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
 [data-qi-split].is-in .w>span{transform:none}
 
@@ -470,6 +470,7 @@ body.qi-lock{overflow:hidden}
   .qi-film__foot{grid-template-columns:1fr auto}
   .qi-film__foot>.qi-micro:first-child{display:none}
   .qi-film2{height:220vh}
+  .qi-end__mark{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   /* Carrusel */
   .qi-rail__head{grid-template-columns:1fr}
   .qi-rail__group>.qi-card,.qi-rail__edit{width:74vw}

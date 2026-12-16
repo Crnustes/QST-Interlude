@@ -763,7 +763,7 @@
     speedEls.forEach(el => { el.style.transform = ''; });
     pos.speed = speedEls.map(el => ({ el, t: top(el), h: el.offsetHeight, s: el._speed }));
     pos.film2 = { t: top(film2), h: film2.offsetHeight };
-    pos.end = { t: top(endMark) };
+    pos.end = { t: top(endMark), h: endMark.offsetHeight };
   }
   let layoutQueued = false;
   const queueLayout = () => { if (layoutQueued) return; layoutQueued = true; requestAnimationFrame(() => { layoutQueued = false; layout(); }); };
@@ -827,7 +827,8 @@
       /* Cierre: el INTERLUDE gigante sube */
       const eTop = pos.end.t - y;
       if (eTop < vh) {
-        const p = easeOut(clamp((vh - eTop) / (vh * .5)));
+        // termina de subir justo cuando la página llega al final (es lo último que se ve)
+        const p = easeOut(clamp((vh - eTop) / (pos.end.h * .92)));
         endSvg.style.setProperty('--my', `${(1 - p) * 100}%`);
       }
     }
