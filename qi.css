@@ -275,10 +275,10 @@ body.qi-lock{overflow:hidden}
 
 /* ---------- Shop the look — fondo claro, pines numerados y ventanita ---------- */
 .qi-looks{
-  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center;
-  padding:clamp(88px,12vh,140px) var(--pad);background:var(--bone);color:var(--ink)
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:start;
+  padding:clamp(24px,4vh,48px) var(--pad) clamp(40px,6vh,72px);background:var(--bone);color:var(--ink)
 }
-.qi-looks__panel{display:grid;gap:clamp(14px,2.2vh,22px);align-content:center;max-width:520px}
+.qi-looks__panel{display:grid;gap:clamp(14px,2.2vh,22px);align-content:start;max-width:520px;position:sticky;top:clamp(24px,6vh,64px)}
 .qi-looks__h{font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.9;font-size:clamp(34px,min(4.6vw,7vh),80px)}
 .qi-looks__h em{font-style:normal;font-weight:100;display:block}
 .qi-looks__hint{color:var(--violet);font-weight:700}
@@ -346,14 +346,14 @@ body.qi-lock{overflow:hidden}
 .qi-pop__more{justify-self:center;color:var(--violet);font-weight:700;border-bottom:1px solid currentColor;padding-bottom:1px}
 
 /* ---------- 03 No hours. No rules. — campaña completa ---------- */
-.qi-camp{padding:clamp(96px,16vh,180px) var(--pad) clamp(64px,10vh,120px);overflow:hidden}
+.qi-camp{padding:clamp(96px,16vh,180px) var(--pad) clamp(40px,6vh,64px);overflow:hidden}
 .qi-camp__head{display:grid;gap:18px;margin-bottom:clamp(48px,9vh,110px)}
 .qi-camp__h{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.84;font-size:clamp(52px,12vw,220px)}
 .qi-camp__h em{font-style:normal;font-weight:100;display:block;padding-left:14vw}
 .qi-camp__sub{color:var(--gray)}
 .qi-camp__flow{display:grid;gap:clamp(8px,.9vw,14px)}
-.qi-camp--b{padding-top:clamp(56px,9vh,110px)}
-.qi-camp__cta{margin-top:clamp(36px,6vh,64px)}
+.qi-camp--b{padding-top:clamp(24px,4vh,48px)}
+.qi-camp__cta{margin-top:clamp(28px,4.5vh,48px)}
 .qi-camp__row{display:grid;gap:inherit;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 .qi-camp__row--4{--n:4}
 .qi-camp__row--2{--n:2}
@@ -486,7 +486,8 @@ body.qi-lock{overflow:hidden}
   .qi-basics__head{grid-template-columns:1fr}
   .qi-polaroids{height:360px}
   /* Looks en móvil: título, pestañas, foto de borde a borde y lista; la ventanita sube desde abajo */
-  .qi-looks{grid-template-columns:minmax(0,1fr);gap:16px;padding:clamp(72px,10vh,110px) 0 56px}
+  .qi-looks{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0 40px}
+  .qi-looks__panel{position:static}
   .qi-looks__panel{display:contents}
   .qi-looks__panel>*{margin:0 var(--pad)}
   .qi-looks__h{font-size:12vw}
