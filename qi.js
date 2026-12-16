@@ -22,6 +22,8 @@
   const P = DATA.products;
   const MEDIA = root.dataset.media || 'media/';
   const src = k => (k.includes('/') ? k : `${MEDIA}${k}.webp`);
+  // Versión de 700 px para tarjetas, miniaturas y carrito (≈3x más liviana)
+  const sm = k => (k.includes("/") ? k : `${MEDIA}${k}-700.webp`);
   const store = (s, k, v) => { try { const st = window[s]; return v === undefined ? st.getItem(k) : st.setItem(k, v); } catch (e) { return null; } };
   const money = n => '$ ' + Number(n).toLocaleString('es-CO');
 
@@ -101,7 +103,7 @@
     return {
       start() {
         if (started) return; started = true;
-        cuts.forEach(c => { c.loading = 'eager'; });
+        setTimeout(() => cuts.forEach(c => { c.loading = 'eager'; }), 400); // las otras portadas, después de lo urgente
         setTimeout(cycle, 900);
       },
       setVisible(v) { if (v === visible) return; visible = v; if (started) cycle(); }
@@ -158,8 +160,8 @@
     <article class="qi-card" data-qi-pid="${id}" data-color="0" data-size="${preset}" style="--i:${i}">
       <button type="button" class="qi-card__media" data-qi-quick aria-label="${p.name}: ver fotos, detalles y tallas">
         ${p.badge ? `<span class="qi-card__badge">${p.badge}</span>` : ''}
-        <img class="is-on" src="${src(c.img[0])}" alt="${p.name} — ${c.name}" loading="lazy" width="1100" height="1650" data-qi-layer>
-        <img src="${src(c.img[1] || c.img[0])}" alt="" loading="lazy" width="1100" height="1650" data-qi-layer>
+        <img class="is-on" src="${sm(c.img[0])}" alt="${p.name} — ${c.name}" loading="lazy" decoding="async" width="700" height="1050" data-qi-layer>
+        <img src="${sm(c.img[1] || c.img[0])}" alt="" loading="lazy" decoding="async" width="700" height="1050" data-qi-layer>
         <span class="qi-card__dots" data-qi-dots aria-hidden="true">${dotsHTML(c.img.length)}</span>
         <span class="qi-card__quick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="qi-micro qi-card__quicktxt">Vista rápida</span></span>
       </button>
@@ -225,7 +227,7 @@
       return `
       <div class="qi-litem" data-qi-pid="${it.id}" data-color="${ci}" data-size="${preset}" data-on="1" style="--i:${i}">
         <button type="button" class="qi-check" role="checkbox" aria-checked="true" data-qi-check aria-label="Incluir ${p.name}"></button>
-        <button type="button" class="qi-litem__thumb" data-qi-quick aria-label="${p.name}: ver fotos y detalles"><img src="${src(c.img[0])}" alt="${p.name}" data-qi-img="0" loading="lazy"></button>
+        <button type="button" class="qi-litem__thumb" data-qi-quick aria-label="${p.name}: ver fotos y detalles"><img src="${sm(c.img[0])}" alt="${p.name}" data-qi-img="0" loading="lazy"></button>
         <div class="qi-litem__info">
           <div class="qi-card__row"><span class="qi-card__name">${p.name}</span><span class="qi-card__price">${money(p.price)}</span></div>
           <div class="qi-litem__vars">
@@ -281,7 +283,7 @@
     cartItems.innerHTML = n ? cart.items.map(it => {
       const p = P[it.id], c = p.colors[it.color];
       return `<div class="qi-citem">
-        <img src="${src(c.img[0])}" alt="${p.name}">
+        <img src="${sm(c.img[0])}" alt="${p.name}">
         <div class="qi-citem__info">
           <span class="qi-card__name">${p.name}</span>
           <span class="qi-micro qi-muted">${c.name} · Talla ${it.size}</span>
@@ -321,7 +323,7 @@
   const toastEl = $('[data-qi-toast]');
   let toastT;
   function toast(imgKey, title, sub, withCart = true) {
-    toastEl.innerHTML = `${imgKey ? `<img src="${src(imgKey)}" alt="">` : ''}
+    toastEl.innerHTML = `${imgKey ? `<img src="${sm(imgKey)}" alt="">` : ''}
       <div class="qi-toast__txt"><b>${title}</b><span class="qi-micro">${sub}</span></div>
       ${withCart ? '<button type="button" data-qi-open-cart>Ver bolsa</button>' : ''}`;
     toastEl.classList.add('is-on');
@@ -339,9 +341,9 @@
     if (host === pdpDialog) return pdp.setGallery(0);
     $$('[data-qi-img]', host).forEach(im => {
       const k = c.img[+im.dataset.qiImg] || c.img[0];
-      if (im.getAttribute('src') === src(k)) return;
+      if (im.getAttribute('src') === sm(k)) return;
       im.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
-      im.src = src(k);
+      im.src = sm(k);
       if (im.dataset.qiImg === '0') im.alt = `${p.name} — ${c.name}`;
     });
   }
@@ -368,7 +370,7 @@
       const g = gal(card), layers = $$('[data-qi-layer]', card);
       const cur = layers.find(l => l.classList.contains('is-on')) || layers[0];
       const next = layers.find(l => l !== cur);
-      const url = src(g[k]);
+      const url = sm(g[k]);
       const swap = () => { next.classList.add('is-on'); cur.classList.remove('is-on'); };
       if (cur.getAttribute('src') === url) { /* ya visible */ }
       else {
@@ -450,7 +452,7 @@
     const setGallery = start => {
       const g = gal(), p = P[pdpDialog.dataset.qiPid];
       thumbs.innerHTML = g.map((key, i) =>
-        `<button type="button" data-qi-pdp-thumb="${i}" aria-label="Ver foto ${i + 1}"><img src="${src(key)}" alt="" loading="lazy"></button>`).join('');
+        `<button type="button" data-qi-pdp-thumb="${i}" aria-label="Ver foto ${i + 1}"><img src="${sm(key)}" alt="" loading="lazy"></button>`).join('');
       go(start || 0);
       void p;
     };
@@ -595,9 +597,19 @@
   /* ==========================================================================
      Revelados al entrar en pantalla
      ========================================================================== */
+  // El revelado espera a que la foto esté descargada y decodificada (máx. 1.2 s)
+  const whenReady = (el, fn) => {
+    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    if (!img || (img.complete && img.naturalWidth)) return fn();
+    let done = false;
+    const go = () => { if (done) return; done = true; fn(); };
+    (img.decode ? img.decode() : new Promise(r => img.addEventListener('load', r, { once: true }))).then(go, go);
+    setTimeout(go, 1200);
+  };
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
-    en.target.classList.add('is-in'); io.unobserve(en.target);
+    io.unobserve(en.target);
+    whenReady(en.target, () => en.target.classList.add('is-in'));
   }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
   $$('[data-qi-reveal], [data-qi-split], [data-qi-polaroids], .qi-grid .qi-card').forEach(el => io.observe(el));
 
@@ -606,9 +618,18 @@
      Se reproduce cuando entra en pantalla, se pausa al salir, y si el navegador
      lo bloquea (ahorro de batería) se reintenta con el primer toque del usuario. */
   const allVideos = $$('video');
-  // En móvil, versión liviana del film (1.5 MB en vez de 4 MB)
-  const filmV = $('[data-qi-video]');
-  if (isMobile() && filmV.dataset.srcMobile) filmV.src = filmV.dataset.srcMobile;
+  // Los videos NO se descargan al abrir la página: se cargan ~800 px antes de llegar.
+  // En móvil el film usa la versión liviana (1.4 MB en vez de 4 MB).
+  const loadVideo = v => {
+    if (v.dataset.loaded) return;
+    v.dataset.loaded = '1';
+    v.src = (isMobile() && v.dataset.srcMobile) || v.dataset.src;
+    v.preload = 'auto';
+  };
+  const nearIO = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { loadVideo(en.target); nearIO.unobserve(en.target); }
+  }), { rootMargin: '800px 0px' });
+  allVideos.forEach(v => nearIO.observe(v));
   const visibleVideos = new Set();
   allVideos.forEach(v => {
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
@@ -617,7 +638,7 @@
   const canAutoplay = v => !(v.hasAttribute('data-qi-video') && film.userPaused);
   const tryPlay = v => {
     if (!canAutoplay(v)) return;
-    if (v.preload !== 'auto') v.preload = 'auto';
+    loadVideo(v);
     const p = v.play();
     if (p && p.catch) p.catch(() => { v.dataset.blocked = '1'; });
   };
@@ -629,7 +650,8 @@
   allVideos.forEach(v => vio.observe(v));
   // Si el navegador bloqueó el autoplay, el primer toque/clic lo desbloquea
   const unlock = () => visibleVideos.forEach(v => { if (v.paused) tryPlay(v); });
-  ['touchstart', 'pointerdown', 'keydown'].forEach(ev => addEventListener(ev, unlock, { passive: true }));
+  // Safari en iOS solo acepta touchend/click como gesto válido para reproducir
+  ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlock, { passive: true }));
   // Al volver a la pestaña, retomar
   document.addEventListener('visibilitychange', () => { if (!document.hidden) unlock(); });
 
@@ -670,10 +692,34 @@
       hDist = Math.max(0, hTrack.scrollWidth - vw);
       hSec.style.height = `${hDist + vh}px`;
     }
+    measure();
   }
+
+  /* Posiciones cacheadas: se miden una vez (y al cambiar el tamaño de la página),
+     así el loop de scroll no fuerza recálculos de layout en cada cuadro. */
+  const collage = $('.qi-edit__collage');
+  const pos = {};
+  function measure() {
+    const y = scrollY, top = el => el.getBoundingClientRect().top + y;
+    pos.intro = { t: top(introText), h: introText.offsetHeight };
+    pos.film = { t: top(filmSec), h: filmSec.offsetHeight };
+    pos.h = { t: top(hSec) };
+    const tl = hTrack.getBoundingClientRect().left;
+    pos.edits = hEdits.map(im => { const b = im.parentElement.getBoundingClientRect(); return { im, l: b.left - tl, w: b.width }; });
+    pos.collage = { t: top(collage), h: collage.offsetHeight };
+    pos.end = { t: top(endMark) };
+  }
+  let layoutQueued = false;
+  const queueLayout = () => { if (layoutQueued) return; layoutQueued = true; requestAnimationFrame(() => { layoutQueued = false; layout(); }); };
   layout();
-  addEventListener('resize', () => { layout(); });
-  addEventListener('load', layout);
+  addEventListener('resize', queueLayout);
+  addEventListener('load', queueLayout);
+  if (document.fonts) document.fonts.ready.then(queueLayout);
+  // Si algo cambia de alto (imágenes, fuentes, looks), se vuelve a medir
+  if ('ResizeObserver' in window) {
+    let lastH = 0;
+    new ResizeObserver(() => { const h = root.offsetHeight; if (Math.abs(h - lastH) > 2) { lastH = h; queueLayout(); } }).observe(root);
+  }
 
   /* Denim en móvil: carrusel nativo, una prenda por gesto */
   const hItems = () => [...hTrack.children].flatMap(el => el.classList.contains('qi-denim__cards') ? [...el.children] : [el]);
@@ -711,7 +757,8 @@
     hero.addEventListener('pointerleave', () => { tmx = tmy = 0; });
   }
 
-  let lastY = scrollY, vel = 0;
+  speedEls.forEach(el => { el._speed = +el.dataset.qiSpeed; });
+  let lastY = scrollY, vel = 0, introOn = -1;
   function frame() {
     const y = scrollY;
     const dy = y - lastY; lastY = y;
@@ -736,11 +783,11 @@
       }
 
       /* Intro: palabras */
-      const ir = introText.getBoundingClientRect();
-      if (ir.top < vh && ir.bottom > 0) {
-        const p = clamp((vh * .82 - ir.top) / (ir.height + vh * .25));
+      const iTop = pos.intro.t - y;
+      if (iTop < vh && iTop + pos.intro.h > 0) {
+        const p = clamp((vh * .82 - iTop) / (pos.intro.h + vh * .25));
         const on = Math.round(p * introWords.length * 1.05);
-        introWords.forEach((w, i) => w.classList.toggle('is-on', i < on));
+        if (on !== introOn) { introOn = on; introWords.forEach((w, i) => w.classList.toggle('is-on', i < on)); }
       }
 
       /* Marquee: reacciona a la velocidad del scroll */
@@ -751,9 +798,9 @@
       }
 
       /* Film: la ventana se expande a pantalla completa */
-      const fr = filmSec.getBoundingClientRect();
-      if (fr.top < vh && fr.bottom > 0) {
-        const p = clamp(-fr.top / (fr.height - vh));
+      const fTop = pos.film.t - y;
+      if (fTop < vh && fTop + pos.film.h > 0) {
+        const p = clamp(-fTop / (pos.film.h - vh));
         const e = easeInOut(clamp(p / .62));
         const w0 = isMobile() ? vw * .78 : Math.min(vw * .36, 620), h0 = w0 * .75;
         const w = lerp(w0, vw, e), h = lerp(h0, vh, e);
@@ -769,31 +816,29 @@
 
       /* Denim: scroll horizontal */
       if (hDist) {
-        const r = hSec.getBoundingClientRect();
-        if (r.top < vh && r.bottom > 0) {
-          const p = clamp(-r.top / hDist);
-          hTrack.style.transform = `translate3d(${-p * hDist}px,0,0)`;
+        const hTop = pos.h.t - y;
+        if (hTop < vh && hTop + hDist + vh > 0) {
+          const p = clamp(-hTop / hDist), tx = -p * hDist;
+          hTrack.style.transform = `translate3d(${tx}px,0,0)`;
           hBar.style.transform = `scaleX(${p})`;
-          hEdits.forEach(im => {
-            const b = im.parentElement.getBoundingClientRect();
-            const off = (b.left + b.width / 2 - vw / 2) / vw;
+          pos.edits.forEach(({ im, l, w }) => {
+            const off = (l + tx + w / 2 - vw / 2) / vw;
             im.style.transform = `scale(1.12) translate3d(${off * -6}%,0,0)`;
           });
         }
       }
 
       /* Editorial: capas con distinta velocidad */
-      if (!isMobile()) speedEls.forEach(el => {
-        const r = el.parentElement.getBoundingClientRect();
-        if (r.top > vh || r.bottom < 0) return;
-        const d = r.top + r.height / 2 - vh / 2;
-        el.style.transform = `translate3d(0,${d * +el.dataset.qiSpeed}px,0)`;
-      });
+      const cTop = pos.collage.t - y;
+      if (!isMobile() && cTop < vh && cTop + pos.collage.h > 0) {
+        const d = cTop + pos.collage.h / 2 - vh / 2;
+        speedEls.forEach(el => { el.style.transform = `translate3d(0,${d * el._speed}px,0)`; });
+      }
 
       /* Cierre: el INTERLUDE gigante sube */
-      const er = endMark.getBoundingClientRect();
-      if (er.top < vh) {
-        const p = easeOut(clamp((vh - er.top) / (vh * .45)));
+      const eTop = pos.end.t - y;
+      if (eTop < vh) {
+        const p = easeOut(clamp((vh - eTop) / (vh * .45)));
         endSvg.style.setProperty('--my', `${(1 - p) * 75}%`);
       }
     }
