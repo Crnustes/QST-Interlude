@@ -303,7 +303,7 @@
         </div>
         <div class="qi-citem__right"><span class="qi-card__price">${money(p.price * it.qty)}</span><button type="button" class="qi-micro qi-citem__rm" data-qi-rm="${it.key}">Quitar</button></div>
       </div>`;
-    }).join('') : `<div class="qi-cart__empty"><p>Tu bolsa está vacía.</p><span class="qi-micro qi-muted">Your next favorite look is waiting.</span><a href="#qi-denim" class="qi-btn" data-qi-close-cart>Explorar el denim</a></div>`;
+    }).join('') : `<div class="qi-cart__empty"><p>Tu bolsa está vacía.</p><span class="qi-micro qi-muted">Your next favorite look is waiting.</span><a href="#qi-coleccion" class="qi-btn" data-qi-close-cart>Ver la colección</a></div>`;
   }
   renderCart();
 
@@ -574,7 +574,6 @@
     if (t.matches('[data-qi-pop-close]')) return closePop();
     if (t.matches('[data-qi-rail-step]')) return rail.step(+t.dataset.qiRailStep);
     if (t.matches('[data-qi-filter]')) return filterAll(t.dataset.qiFilter);
-    if (t.matches('[data-qi-close-play]')) return closingFilm.toggle();
     if (t.matches('[data-qi-open-cart]')) { toastEl.classList.remove('is-on'); return openCart(); }
     if (t.matches('[data-qi-close-cart]')) { closeCart(); return; }
     if (t.matches('[data-qi-qty]')) {
@@ -586,11 +585,12 @@
       return toast(null, 'Prototipo', 'Aquí se conecta el checkout de Shopify', false);
     }
     if (t.matches('[data-qi-video-toggle]')) {
-      const v = $('[data-qi-video]');
-      film.userPaused = !v.paused;
-      v.paused ? v.play().catch(() => {}) : v.pause();
-      t.classList.toggle('is-paused', film.userPaused);
-      t.setAttribute('aria-label', film.userPaused ? 'Reproducir video' : 'Pausar video');
+      const v = $('video', t.closest('section'));
+      const paused = !v.paused;
+      v.dataset.userPaused = paused ? '1' : '';
+      paused ? v.pause() : v.play().catch(() => {});
+      t.classList.toggle('is-paused', paused);
+      t.setAttribute('aria-label', paused ? 'Reproducir video' : 'Pausar video');
     }
   });
   $('[data-qi-cart] .qi-cart__scrim').addEventListener('click', closeCart);
@@ -612,7 +612,7 @@
     if (!en.isIntersecting) return;
     io.unobserve(en.target);
     whenReady(en.target, () => en.target.classList.add('is-in'));
-  }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+  }), { threshold: .04, rootMargin: '0px 0px 8% 0px' });
   $$('[data-qi-reveal], [data-qi-split], [data-qi-polaroids], .qi-grid .qi-card').forEach(el => io.observe(el));
 
   /* ---------- Videos: autoplay robusto en móvil ----------
@@ -639,7 +639,7 @@
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
   });
   const isManual = v => v.hasAttribute('data-qi-manual'); // el film de cierre se reproduce al tocarlo
-  const canAutoplay = v => !isManual(v) && !(v.hasAttribute('data-qi-video') && film.userPaused);
+  const canAutoplay = v => !isManual(v) && v.dataset.userPaused !== '1';
   const tryPlay = v => {
     if (!canAutoplay(v)) return;
     loadVideo(v);
@@ -658,14 +658,6 @@
   ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlock, { passive: true }));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) unlock(); });
 
-  /* ---------- 06 · Film de cierre: play / pausa ---------- */
-  const closingFilm = (() => {
-    const box = $('[data-qi-close]'), v = $('video', box), btn = $('[data-qi-close-play]', box);
-    const set = on => { box.classList.toggle('is-playing', on); btn.setAttribute('aria-label', on ? 'Pausar film de cierre' : 'Reproducir film de cierre'); };
-    v.addEventListener('play', () => set(true));
-    v.addEventListener('pause', () => set(false));
-    return { toggle() { loadVideo(v); if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); } };
-  })();
 
   /* ---------- 02 · Carrusel "All day, all yours" ---------- */
   const rail = (() => {
@@ -730,7 +722,7 @@
 
   /* ---------- 05 · Colección completa: filtros por categoría ---------- */
   const allBox = $('[data-qi-all]'), filtersBox = $('[data-qi-filters]');
-  const CAT_LABEL = { Denim: 'Denim', Camiseta: 'Camisetas', Top: 'Tops', Accesorio: 'Accesorios' };
+  const CAT_LABEL = { Jeans: 'Jeans', Camiseta: 'Camisetas', Top: 'Tops', Accesorio: 'Accesorios' };
   const allCards = $$('.qi-card', allBox);
   const cats = [...new Set(allCards.map(c => P[c.dataset.qiPid].cat))];
   filtersBox.innerHTML = [['all', 'Todo', allCards.length]]
@@ -751,9 +743,9 @@
   /* ==========================================================================
      Escenas ligadas al scroll (un solo rAF)
      ========================================================================== */
-  const nav = $('[data-qi-nav]'), mbar = $('[data-qi-mbar]');
+  const mbar = $('[data-qi-mbar]');
   const filmTitle = $('[data-qi-film-title]'), filmVideo = $('.qi-film__video');
-  const film = { userPaused: false };
+  const film2 = $('[data-qi-film2]'), film2Frame = $('[data-qi-film2-frame]'), film2Sticky = $('.qi-film2__sticky');
   const speedEls = $$('[data-qi-speed]');
   const endMark = $('.qi-end__mark'), endSvg = $('.qi-end__mark svg');
   function layout() {
@@ -770,6 +762,7 @@
     const y = scrollY, top = el => el.getBoundingClientRect().top + y;
     speedEls.forEach(el => { el.style.transform = ''; });
     pos.speed = speedEls.map(el => ({ el, t: top(el), h: el.offsetHeight, s: el._speed }));
+    pos.film2 = { t: top(film2), h: film2.offsetHeight };
     pos.end = { t: top(endMark) };
   }
   let layoutQueued = false;
@@ -777,6 +770,12 @@
   layout();
   addEventListener('resize', queueLayout);
   addEventListener('load', queueLayout);
+  addEventListener('load', () => {
+    const lazy = $$('img[loading="lazy"]');
+    const idle = window.requestIdleCallback || (fn => setTimeout(fn, 200));
+    const batch = () => { lazy.splice(0, 4).forEach(img => { img.loading = 'eager'; }); if (lazy.length) idle(batch); };
+    setTimeout(() => idle(batch), 600);
+  });
   if (document.fonts) document.fonts.ready.then(queueLayout);
   // Si algo cambia de alto (imágenes, fuentes, filtros), se vuelve a medir
   if ('ResizeObserver' in window) {
@@ -789,12 +788,6 @@
     const y = scrollY;
     const dy = y - lastY; lastY = y;
 
-    // Nav
-    nav.classList.toggle('is-solid', y > 40);
-    if (!cartEl.classList.contains('is-open')) {
-      if (y > vh && dy > 6) nav.classList.add('is-hidden');
-      else if (dy < -6 || y < vh) nav.classList.remove('is-hidden');
-    }
     mbar.classList.toggle('is-on', y > vh * .6);
 
     if (!reduce) {
@@ -812,6 +805,24 @@
         if (top > vh || top + h < 0) return;
         el.style.transform = `translate3d(0,${(top + h / 2 - vh / 2) * s}px,0)`;
       });
+
+      /* 06 · Film de cierre: la ventana se expande a pantalla completa
+         (escritorio: horizontal 4:3 · móvil: vertical) */
+      const fTop = pos.film2.t - y;
+      if (fTop < vh && fTop + pos.film2.h > 0) {
+        const p = clamp(-fTop / (pos.film2.h - vh));
+        const e = easeInOut(clamp(p / .6));
+        let w0, h0;
+        if (isMobile()) { w0 = vw * .56; h0 = Math.min(w0 * 16 / 9, vh * .72); }
+        else { w0 = Math.min(vw * .36, 620); h0 = w0 * .75; }
+        const w = lerp(w0, vw, e), h = lerp(h0, vh, e);
+        film2Frame.style.setProperty('--l', `${(vw - w) / 2}px`);
+        film2Frame.style.setProperty('--r', `${(vw - w) / 2}px`);
+        film2Frame.style.setProperty('--t', `${(vh - h) / 2}px`);
+        film2Frame.style.setProperty('--b', `${(vh - h) / 2}px`);
+        film2Frame.style.setProperty('--vs', lerp(1.3, 1, e));
+        film2Sticky.classList.toggle('is-full', e > .55);
+      }
 
       /* Cierre: el INTERLUDE gigante sube */
       const eTop = pos.end.t - y;
