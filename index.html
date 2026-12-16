@@ -40,19 +40,24 @@
     </a>
     <span class="qi-micro qi-nav__mid">FW 26 — FEMENINO</span>
     <nav class="qi-nav__links" aria-label="Secciones">
-      <a href="#qi-denim" class="qi-micro">Denim</a>
-      <a href="#qi-basics" class="qi-micro">Esenciales</a>
+      <a href="#qi-shop" class="qi-micro">Shop</a>
+      <a href="#qi-campaign" class="qi-micro">Campaña</a>
       <a href="#qi-looks" class="qi-micro">Looks</a>
+      <a href="#qi-coleccion" class="qi-micro">Colección</a>
     </nav>
     <button class="qi-nav__bag qi-micro" type="button" data-qi-open-cart>
       Bolsa <span class="qi-count" data-qi-cart-count>0</span>
     </button>
   </header>
 
-  <!-- 01 · HERO / COVER -->
-  <section class="qi-hero" id="qi-top" data-qi-hero>
-    <div class="qi-hero__title" data-qi-hero-title>
-      <h1 class="qi-hero__h1" lang="en"><span class="qi-sr">QST Interlude — Issue 06, For Her</span><svg class="qi-title-svg" viewBox="0 0 997.272 134.884" aria-hidden="true" focusable="false">
+  <!-- 01 · FILM DE INTRODUCCIÓN — el video abre la landing -->
+  <section class="qi-film" id="qi-top" data-qi-film aria-label="Film de campaña INTERLUDE">
+    <div class="qi-film__frame" data-qi-film-frame>
+      <video class="qi-film__video" data-src="media/hero.mp4" data-src-mobile="media/reel1.mp4" poster="media/hero-poster.webp" data-poster-mobile="media/reel1-poster.webp" muted loop playsinline preload="none" data-qi-video aria-label="Video de campaña INTERLUDE, sin audio"></video>
+    </div>
+    <div class="qi-film__title" data-qi-film-title>
+      <span class="qi-micro qi-micro--wide qi-film__kicker" data-qi-fade>QST Magazine — Issue 06 · For Her</span>
+      <h1 class="qi-film__h1" lang="en"><span class="qi-sr">QST Interlude — Issue 06, For Her</span><svg class="qi-title-svg qi-film__mark" viewBox="0 0 997.272 134.884" aria-hidden="true" focusable="false">
         <path d="M0 132.201 L0 0 L34.487 0 L34.487 132.201 Z"/>
         <path d="M130.095 132.201 L82.004 44.834 C83.154 58.245 83.154 69.933 83.154 77.596 L83.154 132.201 L48.666 132.201 L48.666 0 L91.584 0 L141.782 91.2 C140.824 77.788 140.632 64.185 140.632 56.521 L140.632 0 L175.12 0 L175.12 132.201 Z"/>
         <path d="M254.06 26.823 L254.06 132.201 L219.573 132.201 L219.573 26.823 L176.655 26.823 L176.655 0 L296.977 0 L296.977 26.823 Z"/>
@@ -63,114 +68,99 @@
         <path d="M886.72 64.376 C886.72 105.761 861.428 127.986 830.773 131.435 C824.067 132.201 821.002 132.201 813.913 132.201 L763.906 132.201 L763.906 0 L813.913 0 C821.002 0 824.067 0 830.773 0.766 C861.428 4.215 886.72 22.991 886.72 64.376 Z M850.699 64.951 C850.699 41.385 838.82 28.739 821.577 27.206 C817.17 26.823 814.105 26.823 809.123 26.823 L798.393 26.823 L798.393 105.378 L809.123 105.378 C814.105 105.378 817.17 105.378 821.577 104.994 C838.82 103.462 850.699 88.517 850.699 64.951 Z"/>
         <path d="M997.272 132.201 L895.919 132.201 L895.919 0 L995.357 0 L995.357 26.823 L930.405 26.823 L930.405 52.497 L991.525 52.497 L991.525 79.321 L930.405 79.321 L930.405 105.378 L997.272 105.378 Z"/>
       </svg></h1>
-      <div class="qi-hero__sub" data-qi-fade>
-        <p class="qi-micro qi-micro--wide" lang="en">Between moments.<br>Beyond rules.</p>
-        <p class="qi-micro qi-hero__issue">QST Magazine<br>Issue 06<br>Colección Interlude</p>
-      </div>
+      </svg></h1>
+      <p class="qi-film__tag" lang="en" data-qi-fade>From first light to whenever.</p>
     </div>
-
-    <div class="qi-hero__stage" data-qi-hero-stage>
-      <img class="qi-hero__cut is-active" src="media/cut3.webp" alt="Modelo con tee negra y jean wide claro — INTERLUDE" width="1070" height="1800" fetchpriority="high">
-      <img class="qi-hero__cut" src="media/cut2.webp" alt="Modelo con crop tee QST y jean violet wash" width="946" height="1800" loading="lazy">
-      <img class="qi-hero__cut" src="media/cut1.webp" alt="Modelo con beanie, gafas y boxy tee" width="1070" height="1800" loading="lazy">
-    </div>
-
-    <div class="qi-hero__side qi-micro" data-qi-fade>2026 <i class="qi-rule"></i> © Collection</div>
-
-    <div class="qi-hero__foot" data-qi-fade>
-      <div class="qi-hero__covers" aria-hidden="true">
-        <span class="qi-micro">Cover <b data-qi-cover-n>01</b>/03</span>
-        <span class="qi-hero__progress"><i data-qi-cover-bar></i></span>
-        <span class="qi-micro qi-hero__covername" data-qi-cover-name>Main character. Low-key.</span>
-      </div>
-      <svg class="qi-barcode" viewBox="0 0 60 28" aria-hidden="true"><g fill="currentColor"><rect x="0" width="2" height="28"/><rect x="4" width="1" height="28"/><rect x="7" width="3" height="28"/><rect x="12" width="1" height="28"/><rect x="15" width="2" height="28"/><rect x="19" width="1" height="28"/><rect x="22" width="4" height="28"/><rect x="28" width="1" height="28"/><rect x="31" width="2" height="28"/><rect x="35" width="1" height="28"/><rect x="38" width="3" height="28"/><rect x="43" width="1" height="28"/><rect x="46" width="2" height="28"/><rect x="50" width="1" height="28"/><rect x="53" width="3" height="28"/><rect x="58" width="2" height="28"/></g></svg>
-      <a href="#qi-intro" class="qi-btn qi-btn--ghost">Explore Interlude <span aria-hidden="true">↓</span></a>
+    <div class="qi-film__foot" data-qi-fade>
+      <span class="qi-micro">2026 — © Collection</span>
+      <a href="#qi-shop" class="qi-micro qi-film__cue">Explore Interlude <span aria-hidden="true">↓</span></a>
+      <button type="button" class="qi-film__toggle" data-qi-video-toggle aria-label="Pausar video">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+      </button>
     </div>
   </section>
 
-  <!-- 02 · INTRO / MANIFIESTO -->
-  <section class="qi-intro" id="qi-intro">
-    <div class="qi-intro__meta">
-      <span class="qi-micro">01 — Intro</span>
-      <span class="qi-micro">FW 26</span>
-    </div>
-    <h2 class="qi-intro__text" data-qi-words>Una nueva forma de llevar lo cotidiano.</h2>
-    <div class="qi-intro__grid">
-      <figure class="qi-intro__img qi-intro__img--a" data-qi-reveal>
-        <img src="media/m00-700.webp" alt="Tee negra y jean claro con cadena" decoding="async" width="700" height="1050">
-      </figure>
-      <div class="qi-intro__copy" data-qi-reveal>
-        <span class="qi-micro">A tu propio ritmo</span>
-        <p>Del día a la noche, de un plan a otro. Prendas que se adaptan a ti y a cada momento.</p>
-        <span class="qi-micro qi-muted">No hours. No rules.</span>
+  <!-- 02 · ALL DAY, ALL YOURS — producto variado en carrusel -->
+  <section class="qi-rail" id="qi-shop" data-qi-rail aria-label="All day, all yours">
+    <div class="qi-rail__head">
+      <div class="qi-rail__title">
+        <span class="qi-micro">02 — The edit</span>
+        <h2 class="qi-h1" lang="en" data-qi-split>All day, <em>all yours.</em></h2>
       </div>
-      <figure class="qi-intro__img qi-intro__img--b" data-qi-reveal>
-        <img src="media/m04-700.webp" alt="Beanie, gafas y tee carbón" decoding="async" width="700" height="1050">
-      </figure>
-    </div>
-  </section>
-
-  <div class="qi-marquee" data-qi-marquee aria-hidden="true">
-    <div class="qi-marquee__track">
-      <span>In between</span><i>—</i><span>On your terms</span><i>—</i><span>Always moving</span><i>—</i><span>Simplemente tú</span><i>—</i><span>Made to flow</span><i>—</i><span>Never just basic</span><i>—</i>
-    </div>
-  </div>
-
-  <!-- 03 · FILM -->
-  <section class="qi-film" data-qi-film aria-label="Film de campaña" lang="en">
-    <div class="qi-film__sticky">
-      <div class="qi-film__frame" data-qi-film-frame>
-        <video class="qi-film__video" data-src="media/hero.mp4" data-src-mobile="media/hero-m.mp4" poster="media/hero-poster.webp" muted loop playsinline preload="none" data-qi-video aria-label="Video de campaña INTERLUDE, sin audio"></video>
-      </div>
-      <p class="qi-film__word qi-film__word--l" data-qi-film-l>Between moments.</p>
-      <p class="qi-film__word qi-film__word--r" data-qi-film-r>Beyond rules.</p>
-      <div class="qi-film__meta">
-        <span class="qi-micro">The film — Interlude</span>
-        <button type="button" class="qi-micro qi-film__toggle" data-qi-video-toggle>Pausa</button>
-        <span class="qi-micro">00:38</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · DENIM (scroll horizontal) -->
-  <section class="qi-denim" id="qi-denim" data-qi-hscroll>
-    <div class="qi-denim__sticky">
-      <div class="qi-denim__track" data-qi-htrack>
-        <div class="qi-denim__intro">
-          <span class="qi-micro">02 — The denim edit</span>
-          <h2 class="qi-h1" lang="en">Your denim,<br><em>your rules.</em></h2>
-          <div class="qi-denim__copy">
-            <span class="qi-micro">El nuevo denim</span>
-            <p>Siluetas, lavados y fits que transforman un clásico. Encuentra nuevas formas de llevar el denim.</p>
-            <a href="#qi-denim-grid" class="qi-btn">Find your fit</a>
-          </div>
-          <span class="qi-micro qi-muted qi-denim__hint">Baggy, but on purpose. — Desliza →</span>
-        </div>
-        <figure class="qi-denim__edit qi-denim__edit--tall">
-          <img src="media/m03.webp" alt="Detalle bolsillo trasero y cadena" loading="lazy" width="1100" height="1650">
-          <figcaption class="qi-micro">Detail 01 — Chain & pocket</figcaption>
-        </figure>
-        <div class="qi-denim__cards" id="qi-denim-grid" data-qi-products="p4,p2,p3"></div>
-        <figure class="qi-denim__edit">
-          <img src="media/m19.webp" alt="Jean negro con cadena, vista posterior" loading="lazy" width="1100" height="1650">
-          <figcaption class="qi-micro">Detail 02 — Black chain</figcaption>
-        </figure>
-        <div class="qi-denim__cards" data-qi-products="p14,p5,p6"></div>
-        <div class="qi-denim__end">
-          <p class="qi-h2" lang="en">Different fits.<br>Same attitude.</p>
-          <span class="qi-micro">06 fits — FW 26</span>
+      <div class="qi-rail__side">
+        <p class="qi-rail__lead">La reinterpretación de lo urbano a través de una feminidad libre y contemporánea.</p>
+        <div class="qi-rail__ctrl">
+          <span class="qi-micro" data-qi-rail-count>01 / 12</span>
+          <i class="qi-rail__bar"><b data-qi-rail-bar></b></i>
+          <button type="button" class="qi-arrow" data-qi-rail-step="-1" aria-label="Anterior">←</button>
+          <button type="button" class="qi-arrow" data-qi-rail-step="1" aria-label="Siguiente">→</button>
         </div>
       </div>
-      <div class="qi-denim__progress"><span class="qi-micro" data-qi-hcount>Fit</span><i><b data-qi-hbar></b></i><span class="qi-micro qi-denim__total">06</span><button type="button" class="qi-denim__arrow" data-qi-hstep="-1" aria-label="Prenda anterior">←</button><button type="button" class="qi-denim__arrow" data-qi-hstep="1" aria-label="Siguiente prenda">→</button></div>
+    </div>
+    <div class="qi-rail__track" data-qi-rail-track tabindex="0" aria-label="Productos de la colección, desliza para ver más">
+      <div class="qi-rail__group" data-qi-products="p1,p4,p8"></div>
+      <figure class="qi-rail__edit"><img src="media/m03-700.webp" alt="Detalle bolsillo trasero y cadena" loading="lazy" decoding="async" width="700" height="1050"><figcaption class="qi-micro">Baggy, but on purpose.</figcaption></figure>
+      <div class="qi-rail__group" data-qi-products="p2,p9,p6,p13"></div>
+      <figure class="qi-rail__edit"><img src="media/m34-700.webp" alt="Tank negra con capa rosa" loading="lazy" decoding="async" width="700" height="1050"><figcaption class="qi-micro">Quiet flex.</figcaption></figure>
+      <div class="qi-rail__group" data-qi-products="p3,p10,p7"></div>
     </div>
   </section>
 
-  <!-- 05 · ESENCIALES -->
+  <!-- 03 · NO HOURS. NO RULES. — campaña completa -->
+  <section class="qi-camp" id="qi-campaign" aria-label="Campaña INTERLUDE">
+    <div class="qi-camp__head">
+      <span class="qi-micro">03 — Campaign · Issue 06</span>
+      <h2 class="qi-camp__h" lang="en" data-qi-split>No hours. <em>No rules.</em></h2>
+      <p class="qi-micro qi-camp__sub">Tu estilo no tiene horarios.</p>
+    </div>
+    <div class="qi-camp__flow">
+      <figure class="qi-camp__f qi-camp__f--wide" data-qi-reveal style="--op:50% 72%"><img src="media/m12.webp" alt="Modelo recostada en el piso, tee blanca y short" loading="lazy" decoding="async"><figcaption class="qi-micro" lang="en">From first light —</figcaption></figure>
+      <div class="qi-camp__row qi-camp__row--3">
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m05-700.webp" srcset="media/m05-700.webp 700w, media/m05.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Beanie, tee carbón y jean wide con bolso verde" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f qi-camp__f--lead" data-qi-reveal><img src="media/m01-700.webp" srcset="media/m01-700.webp 700w, media/m01.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Tee negra y bermuda de denim junto a una silla" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m14-700.webp" srcset="media/m14-700.webp 700w, media/m14.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Crop tee blanca, gorra y jean negro, sentada" loading="lazy" decoding="async"></figure>
+      </div>
+      <p class="qi-camp__strip" lang="en" data-qi-reveal><b>Main character. Low-key.</b><span class="qi-micro">Issue 06 — For Her</span></p>
+      <div class="qi-camp__row qi-camp__row--3">
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m07-700.webp" srcset="media/m07-700.webp 700w, media/m07.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Manga larga negra y jean wide" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f qi-camp__f--video qi-camp__f--lead" data-qi-reveal><video data-src="media/reel1.mp4" data-src-mobile="media/hero-m.mp4" poster="media/reel1-poster.webp" data-poster-mobile="media/hero-poster.webp" muted loop playsinline preload="none" aria-label="Clip de campaña, sin audio"></video></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m17-700.webp" srcset="media/m17-700.webp 700w, media/m17.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Crop tee QST blanca, gorra y jean negro lavado" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="qi-camp__row qi-camp__row--4">
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m26-700.webp" srcset="media/m26-700.webp 700w, media/m26.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Crop tee negra y jean violeta" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m10-700.webp" srcset="media/m10-700.webp 700w, media/m10.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Tee blanca, gorra y jort oscuro junto a sillas" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m21-700.webp" srcset="media/m21-700.webp 700w, media/m21.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Bandana, tank blanca y short violeta, sentada" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m20-700.webp" srcset="media/m20-700.webp 700w, media/m20.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Crop tee blanca y jean negro, de pie" loading="lazy" decoding="async"></figure>
+      </div>
+      <figure class="qi-camp__f qi-camp__f--wide" data-qi-reveal style="--op:50% 62%"><img src="media/m28.webp" alt="Modelo recostada con jean oscuro y gafas" loading="lazy" decoding="async"><figcaption class="qi-micro" lang="en">— to whenever.</figcaption></figure>
+      <div class="qi-camp__row qi-camp__row--3">
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m25-700.webp" srcset="media/m25-700.webp 700w, media/m25.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Crop tee QST negra y jean violeta" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f qi-camp__f--lead" data-qi-reveal><img src="media/m23-700.webp" srcset="media/m23-700.webp 700w, media/m23.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Tank blanca, short violeta y botas altas" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m33-700.webp" srcset="media/m33-700.webp 700w, media/m33.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Tank negra con capa rosa, short y botas" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="qi-camp__row qi-camp__row--4">
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m16-700.webp" srcset="media/m16-700.webp 700w, media/m16.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Jean negro, sentada en silla plegable" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m27-700.webp" srcset="media/m27-700.webp 700w, media/m27.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Crop negra, gafas y jean negro wide" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m29-700.webp" srcset="media/m29-700.webp 700w, media/m29.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Set cargo blanco" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m00-700.webp" srcset="media/m00-700.webp 700w, media/m00.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Tee negra y jean claro con cadena" loading="lazy" decoding="async"></figure>
+      </div>
+      <p class="qi-camp__strip" lang="en" data-qi-reveal><b>Quiet flex.</b><span class="qi-micro">No hours. No rules.</span></p>
+      <div class="qi-camp__row qi-camp__row--4">
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m24-700.webp" srcset="media/m24-700.webp 700w, media/m24.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Crop negra y jean violeta, de cuerpo entero" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m04-700.webp" srcset="media/m04-700.webp 700w, media/m04.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Beanie, gafas y tee carbón" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m30-700.webp" srcset="media/m30-700.webp 700w, media/m30.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Detalle pantalón cargo blanco y tacones" loading="lazy" decoding="async"></figure>
+        <figure class="qi-camp__f" data-qi-reveal><img src="media/m22-700.webp" srcset="media/m22-700.webp 700w, media/m22.webp 1100w" sizes="(max-width:900px) 50vw, 33vw" alt="Bandana, tank blanca, short violeta y botas sobre la silla" loading="lazy" decoding="async"></figure>
+      </div>
+      <figure class="qi-camp__f qi-camp__f--wide" data-qi-reveal style="--op:50% 58%"><img src="media/m32.webp" alt="Set blanco recostada en sillas plegables" loading="lazy" decoding="async"><figcaption class="qi-micro" lang="en">No hours. No rules.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 04 · ESENCIALES — Never just basic. -->
   <section class="qi-basics" id="qi-basics">
     <div class="qi-basics__head">
       <div class="qi-basics__title">
-        <span class="qi-micro">03 — Esenciales con actitud</span>
-        <h2 class="qi-h1" data-qi-split>Lo básico también <em>tiene actitud.</em></h2>
+        <span class="qi-micro">04 — Esenciales con actitud</span>
+        <h2 class="qi-h1" lang="en" data-qi-split>Never just <em>basic.</em></h2>
         <p class="qi-basics__lead">Los básicos evolucionan con nuevos detalles y siluetas pensadas para transformar cualquier look.</p>
       </div>
       <div class="qi-polaroids" data-qi-polaroids>
@@ -183,60 +173,78 @@
       </div>
     </div>
     <div class="qi-grid" data-qi-products="p1,p7,p8,p9,p10,p13"></div>
-    <div class="qi-center"><a href="#qi-looks" class="qi-btn">Shop the essentials</a></div>
+    <div class="qi-center"><a href="#qi-coleccion" class="qi-btn">Ver toda la colección</a></div>
   </section>
 
-  <!-- 06 · SHOP THE LOOK -->
+  <!-- SHOP THE LOOK — fondo claro, pines numerados y ventanita -->
   <section class="qi-looks" id="qi-looks" data-qi-looks aria-label="Shop the look">
-    <div class="qi-looks__media" data-qi-look-media>
-      <!-- fotos + puntos de compra los genera JS -->
-      <div class="qi-looks__nav">
-        <button type="button" class="qi-looks__arrow" data-qi-look-step="-1" aria-label="Look anterior">←</button>
-        <span class="qi-micro qi-looks__counter" data-qi-look-counter>01 / 04</span>
-        <button type="button" class="qi-looks__arrow" data-qi-look-step="1" aria-label="Look siguiente">→</button>
-      </div>
-    </div>
     <div class="qi-looks__panel">
-      <div class="qi-looks__head">
-        <span class="qi-micro">04 — Styling <i class="qi-rule"></i> <span class="qi-looks__mood" data-qi-look-mood></span></span>
-        <h2 class="qi-looks__h" lang="en">One piece. <em>Endless ways.</em></h2>
-      </div>
+      <span class="qi-micro">Styling <i class="qi-rule"></i> <span class="qi-looks__mood" data-qi-look-mood></span></span>
+      <h2 class="qi-looks__h" lang="en">One piece. <em>Endless ways.</em></h2>
+      <p class="qi-micro qi-looks__hint">Toca un pin para ver la prenda</p>
       <div class="qi-looks__tabs" role="tablist" aria-label="Looks" data-qi-look-tabs></div>
-      <div class="qi-looks__items" data-qi-look-items></div>
-      <button class="qi-btn qi-btn--full" type="button" data-qi-add-look>Agregar el look completo</button>
-      <p class="qi-micro qi-looks__note">Elige color y talla de cada prenda. Lo que no quieras, desmárcalo.</p>
+      <ol class="qi-looks__list" data-qi-look-list></ol>
+    </div>
+    <div class="qi-looks__stage">
+      <div class="qi-looks__media" data-qi-look-media>
+        <!-- fotos, pines y ventanita los genera JS -->
+        <div class="qi-looks__nav">
+          <button type="button" class="qi-arrow qi-arrow--light" data-qi-look-step="-1" aria-label="Look anterior">←</button>
+          <span class="qi-micro qi-looks__counter" data-qi-look-counter>01 / 04</span>
+          <button type="button" class="qi-arrow qi-arrow--light" data-qi-look-step="1" aria-label="Look siguiente">→</button>
+        </div>
+      </div>
+      <button class="qi-btn qi-btn--full qi-looks__all" type="button" data-qi-add-look>Agregar el look completo</button>
+    </div>
+    <!-- Ventanita de la prenda (escritorio: junto al pin · móvil: hoja que sube) -->
+    <div class="qi-pop" data-qi-pop data-qi-pid="" data-color="0" data-size="" role="dialog" aria-modal="false" aria-labelledby="qi-pop-name" hidden>
+      <button type="button" class="qi-pop__close" data-qi-pop-close aria-label="Cerrar">✕</button>
+      <div class="qi-pop__top">
+        <img src="" alt="" data-qi-img="0">
+        <div>
+          <p class="qi-card__name" id="qi-pop-name" data-qi-pop-name></p>
+          <p class="qi-card__price" data-qi-pop-price></p>
+        </div>
+      </div>
+      <div class="qi-card__opt"><span class="qi-micro qi-card__optlabel" data-qi-colorname></span><span class="qi-pop__sw" data-qi-pop-sw></span></div>
+      <div class="qi-sizes" role="group" aria-label="Talla" data-qi-pop-sizes></div>
+      <p class="qi-card__msg" aria-live="polite" data-qi-msg></p>
+      <button type="button" class="qi-btn qi-btn--full" data-qi-add data-label="Agregar a la bolsa">Agregar a la bolsa</button>
+      <button type="button" class="qi-micro qi-pop__more" data-qi-quick>Ver detalles</button>
     </div>
   </section>
 
-  <!-- 07 · EDITORIAL -->
-  <section class="qi-edit" data-qi-edit>
-    <div class="qi-edit__title">
-      <span class="qi-micro">05 — Editorial</span>
-      <h2 class="qi-edit__h"><span class="qi-thin">Tu estilo</span> <span>no tiene horarios.</span></h2>
+  <!-- 05 · LA COLECCIÓN COMPLETA -->
+  <section class="qi-all" id="qi-coleccion" aria-label="Colección INTERLUDE completa">
+    <div class="qi-all__head">
+      <span class="qi-micro">05 — La colección</span>
+      <h2 class="qi-h1" data-qi-split>Toda <em>Interlude.</em></h2>
+      <div class="qi-all__filters" role="group" aria-label="Filtrar por categoría" data-qi-filters></div>
     </div>
-    <div class="qi-edit__collage">
-      <figure class="qi-edit__p qi-edit__p--1" data-qi-speed="-0.12"><img src="media/m12.webp" alt="Modelo en el piso, tee blanca y short" loading="lazy" decoding="async"></figure>
-      <figure class="qi-edit__p qi-edit__p--2" data-qi-speed="0.08">
-        <video data-src="media/reel1.mp4" poster="media/reel1-poster.webp" muted loop playsinline preload="none" data-qi-autoplay aria-label="Reel INTERLUDE, sin audio"></video>
-        <figcaption class="qi-micro">Reel — 00:13</figcaption>
-      </figure>
-      <figure class="qi-edit__p qi-edit__p--3" data-qi-speed="-0.2"><img src="media/m28.webp" alt="Modelo recostada, jean oscuro y gafas" loading="lazy" decoding="async"></figure>
-      <figure class="qi-edit__p qi-edit__p--4" data-qi-speed="0.16"><img src="media/m32.webp" alt="Set blanco sobre sillas plegables" loading="lazy" decoding="async"></figure>
-      <p class="qi-edit__note qi-micro" data-qi-speed="-0.06">Main character.<br>Low-key.</p>
-      <p class="qi-edit__note qi-edit__note--2 qi-micro" data-qi-speed="0.1">Quiet flex<br>— Issue 06</p>
+    <div class="qi-grid qi-grid--all" data-qi-products="p1,p7,p13,p8,p9,p10,p11,p4,p2,p3,p14,p5,p6,p12" data-qi-all></div>
+  </section>
+
+  <!-- 06 · FILM DE CIERRE -->
+  <section class="qi-close" aria-label="Film de cierre">
+    <div class="qi-close__frame" data-qi-close>
+      <video data-src="media/reel2.mp4" poster="media/reel2-poster.webp" muted loop playsinline preload="none" data-qi-manual aria-label="Film de cierre INTERLUDE, sin audio"></video>
+      <button type="button" class="qi-close__play" data-qi-close-play aria-label="Reproducir film de cierre">
+        <span class="qi-close__circle"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="i-play" d="M9 6.5l9 5.5-9 5.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="i-pause" d="M8.5 6h2.5v12H8.5zM13 6h2.5v12H13z" fill="currentColor"/></svg></span>
+        <span class="qi-micro qi-close__label">Film de cierre</span>
+      </button>
     </div>
   </section>
 
-  <!-- 08 · CIERRE -->
+  <!-- CIERRE -->
   <section class="qi-end">
     <div class="qi-end__inner">
-      <span class="qi-micro">06 — What's next</span>
+      <span class="qi-micro">What's next</span>
       <h2 class="qi-end__h" lang="en" data-qi-split>Made for <em>whatever's next.</em></h2>
       <div class="qi-end__row">
         <figure class="qi-end__img" data-qi-reveal><img src="media/m06-700.webp" decoding="async" alt="Beanie y tee carbón, brazos arriba" loading="lazy"></figure>
         <div class="qi-end__cta">
           <p>Entre momentos, encuentra tu estilo.</p>
-          <a href="#qi-denim" class="qi-btn qi-btn--xl">Shop the collection</a>
+          <a href="#qi-coleccion" class="qi-btn qi-btn--xl">Descubrir colección</a>
           <span class="qi-micro qi-muted">Envíos a toda Colombia</span>
         </div>
       </div>
@@ -253,7 +261,7 @@
 
   <!-- BARRA MÓVIL -->
   <div class="qi-mbar" data-qi-mbar>
-    <a href="#qi-denim" class="qi-micro">Shop Interlude</a>
+    <a href="#qi-coleccion" class="qi-micro">Shop Interlude</a>
     <button type="button" class="qi-micro" data-qi-open-cart>Bolsa (<span data-qi-cart-count>0</span>)</button>
   </div>
 
