@@ -364,11 +364,12 @@ body.qi-lock{overflow:hidden}
 .qi-camp__flow{display:grid;gap:clamp(8px,.9vw,14px)}
 .qi-camp__row{display:grid;gap:inherit;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 .qi-camp__row--4{--n:4}
+.qi-camp__row--2{--n:2}
 .qi-camp__f{position:relative;overflow:hidden;margin:0;background:#dcd6ca}
 .qi-camp__f img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:var(--op,50% 50%)}
 .qi-camp__f--video{background:#222}
 .qi-camp__f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.qi-camp__f--wide img{aspect-ratio:21/9}
+.qi-camp__f--wide img{aspect-ratio:16/9}
 .qi-camp__f figcaption{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(12px,2vw,26px);color:var(--bone);font-weight:700;text-shadow:0 1px 14px rgba(0,0,0,.4)}
 .qi-camp__strip{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0;padding:clamp(26px,5vh,56px) 0}
 .qi-camp__strip b{font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.88;font-size:clamp(30px,5.2vw,92px)}
